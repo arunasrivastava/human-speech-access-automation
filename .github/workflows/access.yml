@@ -1,0 +1,22 @@
+name: Review dataset access requests
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dataset-access-requests
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Review pending requests
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 access_requests.py
